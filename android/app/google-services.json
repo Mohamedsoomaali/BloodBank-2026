@@ -1,0 +1,29 @@
+{
+  "project_info": {
+    "project_number": "133183340308",
+    "project_id": "bloodbank-a0669",
+    "storage_bucket": "bloodbank-a0669.firebasestorage.app"
+  },
+  "client": [
+    {
+      "client_info": {
+        "mobilesdk_app_id": "1:133183340308:android:db3643b8851da4c90ecc01",
+        "android_client_info": {
+          "package_name": "com.example.blood_bank"
+        }
+      },
+      "oauth_client": [],
+      "api_key": [
+        {
+          "current_key": "AIzaSyAKapIRp467cjKnfsyRwVJeOIhBNLAWsUI"
+        }
+      ],
+      "services": {
+        "appinvite_service": {
+          "other_platform_oauth_client": []
+        }
+      }
+    }
+  ],
+  "configuration_version": "1"
+}
