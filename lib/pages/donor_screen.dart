@@ -1,23 +1,31 @@
+import 'package:blood_bank/models/city.dart';
+import 'package:blood_bank/models/donor.dart';
+import 'package:blood_bank/pages/ThankYouScreen.dart';
+import 'package:blood_bank/services/DonorService.dart';
+import 'package:blood_bank/services/city_services.dart';
+import 'package:blood_bank/utils/loading_indicator.dart';
 import 'package:flutter/material.dart';
 
 class DonorScreen extends StatefulWidget {
+  const DonorScreen({super.key});
+
   @override
-  _DonorScreenState createState() => _DonorScreenState();
+  State<DonorScreen> createState() => _DonorScreenState();
 }
 
 class _DonorScreenState extends State<DonorScreen> {
+  final CityService _cityService = CityService();
   final _formKey = GlobalKey<FormState>();
-
-  String? donorId;
-  String? name;
-  String? bloodType;
-  String? phone;
-  String? email;
-  String? address;
-  String? selectedRegion;
-  String? selectedCity;
+  bool _isLoading = false;
+  TextEditingController nameController = TextEditingController();
+  TextEditingController phoneController = TextEditingController();
+  TextEditingController emailController = TextEditingController();
+  TextEditingController addressController = TextEditingController();
   DateTime? lastDonationDate;
   bool availability = false;
+  String? selectedCity;
+  String? selectedBloodType;
+  List<City> cities = [];
 
   final List<String> bloodTypes = [
     'A+',
@@ -30,326 +38,302 @@ class _DonorScreenState extends State<DonorScreen> {
     'O-'
   ];
 
-  final Map<String, List<String>> regions = {
-    'Bari': [
-      'Bosaso',
-      'Carma',
-      'Qandala',
-      'Iskushuban',
-      'Caluula',
-      'Bargaal'
-    ],
-    'Nugaal': [
-      'Garoowe',
-      'Eyl',
-      'Burtinle',
-      'Dangorayo',
-      'Godobjiran'
-    ],
-    'Mudug': [
-      'Galkacyo',
-      'Jariban',
-      'Bacaadweyn',
-      'Towfiiq',
-      'Hobyo'
-    ],
-    'Sool': [
-      'Las Anod',
-      'Taleh',
-      'Hudun',
-      'Xudun',
-      'Kalabaydh'
-    ],
-    'Sanaag': [
-      'Badhan',
-      'Dhahar',
-      'Ceerigaabo',
-      'Xingalool',
-      'Laasqoray'
-    ],
-    'Karkaar': [
-      'Qardho',
-      'Rako',
-      'Ufeyn',
-      'Bayla',
-      'Murcanyo'
-    ],
-    'Haylaan': [
-      'Dahar',
-      'Hadaaftimo',
-      'Ceelbuh',
-      'Xudun'
-    ],
-  };
+  @override
+  void initState() {
+    super.initState();
+    _loadCities();
+  }
 
-  List<String> cities = [];
+  void _loadCities() async {
+    setState(() => _isLoading = true);
+    try {
+      cities = await _cityService.getAllCities();
+      selectedCity = cities.isNotEmpty ? cities.first.name : null;
+    } catch (e) {
+      print("Failed to load cities: $e");
+    } finally {
+      setState(() => _isLoading = false);
+    }
+  }
 
-  void updateCities(String region) {
-    setState(() {
-      selectedRegion = region;
-      cities = regions[region] ?? [];
-      selectedCity = null;
-    });
+  Future<void> registerDonor() async {
+    try {
+      final donorService = DonorService();
+      final newDonor = Donor(
+        name: nameController.text,
+        bloodType: selectedBloodType!,
+        phone: phoneController.text,
+        email: emailController.text,
+        city: selectedCity!,
+        address: addressController.text,
+        lastDonationDate: lastDonationDate,
+        availability: availability,
+      );
+
+      await donorService.registerDonor(newDonor);
+
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: Text('Donor Registration Successful!'),
+        backgroundColor: Colors.green,
+      ));
+
+      // Navigate to ThankYouScreen after successful registration
+      Navigator.pushReplacement(
+        context,
+        MaterialPageRoute(builder: (context) => const ThankYouScreen()),
+      );
+    } catch (e) {
+      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+        content: Text('Error: $e'),
+        backgroundColor: Colors.red,
+      ));
+    } finally {
+      setState(() {
+        _isLoading = false; // Stop loading
+      });
+    }
   }
 
   @override
   Widget build(BuildContext context) {
-    return Scaffold(
-      body: Padding(
-        padding: const EdgeInsets.all(16.0),
-        child: Form(
-          key: _formKey,
-          child: ListView(
+    return LoadingIndicator(
+      isLoading: _isLoading,
+      child: Scaffold(
+        body: Container(
+          padding: const EdgeInsets.only(top: 50),
+          height: MediaQuery.of(context).size.height,
+          width: MediaQuery.of(context).size.width,
+          decoration: const BoxDecoration(
+            gradient: LinearGradient(
+              colors: [
+                Color(0xffb51837),
+                Color(0xff661c3a),
+                Color(0xff301939)
+              ],
+              begin: Alignment.topLeft,
+              end: Alignment.topRight,
+            ),
+          ),
+          child: Column(
+            crossAxisAlignment: CrossAxisAlignment.start,
             children: [
-              // Banner
-              Container(
-                padding: const EdgeInsets.all(16),
-                decoration: BoxDecoration(
-                  color: Colors.red.shade100,
-                  borderRadius: BorderRadius.circular(12),
+              const Padding(
+                padding: EdgeInsets.only(left: 30),
+                child: Text(
+                  "Donor Registration",
+                  style: TextStyle(
+                    color: Colors.white,
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
-                child: const Column(
-                  children: [
-                    Icon(Icons.bloodtype, size: 40, color: Colors.red),
-                    SizedBox(height: 5),
-                    Text(
-                      'Register as a Blood Donor',
-                      style: TextStyle(
-                        color: Colors.red,
-                        fontSize: 18,
-                        fontWeight: FontWeight.bold,
-                      ),
+              ),
+              const SizedBox(height: 40),
+              Expanded(
+                child: Container(
+                  padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 20),
+                  width: MediaQuery.of(context).size.width,
+                  decoration: const BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.only(
+                      topLeft: Radius.circular(40),
+                      topRight: Radius.circular(40),
                     ),
-                    SizedBox(
-                      height: 4,
-                      width: double.infinity,
-                    ),
-                    Text(
-                      'Join us to save lives by donating blood. '
-                      'Please fill out the form below with accurate details.',
-                      textAlign: TextAlign.center,
-                      style: TextStyle(color: Colors.black54, fontSize: 14),
-                    ),
-                  ],
-                ),
-              ),
-              const SizedBox(height: 16),
-
-              TextFormField(
-                style: const TextStyle(
-                  color: Colors.black,
-                  fontSize: 15,
-                  fontWeight: FontWeight.bold,
-                ),
-                decoration: InputDecoration(
-                  labelText: 'Donor ID',
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
                   ),
-                  prefixIcon: const Icon(Icons.numbers, color: Colors.grey),
-                ),
-                onSaved: (value) => donorId = value,
-              ),
-
-              const SizedBox(height: 16),
-              TextFormField(
-                style: const TextStyle(
-                  color: Colors.black,
-                  fontSize: 15,
-                  fontWeight: FontWeight.bold,
-                ),
-                decoration: InputDecoration(
-                  labelText: 'Phone',
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  prefixIcon: const Icon(Icons.call, color: Colors.grey),
-                ),
-                onSaved: (value) => donorId = value,
-              ),
-              const SizedBox(height: 16),
-              TextFormField(
-                style: const TextStyle(
-                  color: Colors.black,
-                  fontSize: 15,
-                  fontWeight: FontWeight.bold,
-                ),
-                decoration: InputDecoration(
-                  labelText: 'Name',
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  prefixIcon: const Icon(Icons.person, color: Colors.grey),
-                ),
-                onSaved: (value) => name = value,
-              ),
-              const SizedBox(height: 16),
-
-              DropdownButtonFormField<String>(
-                style: const TextStyle(
-                  color: Colors.black,
-                  fontSize: 15,
-                  fontWeight: FontWeight.bold,
-                ),
-                decoration: InputDecoration(
-                  labelText: 'Blood Type',
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  prefixIcon: const Icon(Icons.bloodtype, color: Colors.grey),
-                ),
-                items: bloodTypes
-                    .map((type) => DropdownMenuItem<String>(
-                          value: type,
-                          child: Text(type),
-                        ))
-                    .toList(),
-                onChanged: (value) {
-                  setState(() {
-                    bloodType = value;
-                  });
-                },
-              ),
-              const SizedBox(height: 16),
-
-              DropdownButtonFormField<String>(
-                style: const TextStyle(
-                  color: Colors.black,
-                  fontSize: 15,
-                  fontWeight: FontWeight.bold,
-                ),
-                decoration: InputDecoration(
-                  labelText: 'Region',
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  prefixIcon: const Icon(Icons.map, color: Colors.grey),
-                ),
-                items: regions.keys
-                    .map((region) => DropdownMenuItem<String>(
-                          value: region,
-                          child: Text(region),
-                        ))
-                    .toList(),
-                onChanged: (value) => updateCities(value!),
-              ),
-              const SizedBox(height: 16),
-
-              DropdownButtonFormField<String>(
-                style: const TextStyle(
-                  color: Colors.black,
-                  fontSize: 15,
-                  fontWeight: FontWeight.bold,
-                ),
-                decoration: InputDecoration(
-                  labelText: 'City',
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  prefixIcon: const Icon(Icons.location_city, color: Colors.grey),
-                ),
-                items: cities
-                    .map((city) => DropdownMenuItem<String>(
-                          value: city,
-                          child: Text(city),
-                        ))
-                    .toList(),
-                onChanged: (value) {
-                  setState(() {
-                    selectedCity = value;
-                  });
-                },
-                value: selectedCity,
-              ),
-              const SizedBox(height: 16),
-
-              TextFormField(
-                style: const TextStyle(
-                  color: Colors.black,
-                  fontSize: 15,
-                  fontWeight: FontWeight.bold,
-                ),
-                decoration: InputDecoration(
-                  labelText: 'Address',
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  prefixIcon: const Icon(Icons.home, color: Colors.grey),
-                ),
-                onSaved: (value) => address = value,
-              ),
-              const SizedBox(height: 16),
-
-              TextFormField(
-                style: const TextStyle(
-                  color: Colors.black,
-                  fontSize: 15,
-                  fontWeight: FontWeight.bold,
-                ),
-                decoration: InputDecoration(
-                  labelText: 'Last Donation Date',
-                  border: OutlineInputBorder(
-                    borderRadius: BorderRadius.circular(12),
-                  ),
-                  prefixIcon: const Icon(Icons.punch_clock, color: Colors.grey),
-                ),
-                readOnly: true,
-                onTap: () async {
-                  DateTime? pickedDate = await showDatePicker(
-                    context: context,
-                    initialDate: DateTime.now(),
-                    firstDate: DateTime(2000),
-                    lastDate: DateTime(2100),
-                  );
-                  if (pickedDate != null) {
-                    setState(() {
-                      lastDonationDate = pickedDate;
-                    });
-                  }
-                },
-                controller: TextEditingController(text: lastDonationDate?.toLocal().toString().split(' ')[0]),
-              ),
-
-              SwitchListTile(
-                title: const Text('Available for Donation'),
-                value: availability,
-                onChanged: (value) {
-                  setState(() {
-                    availability = value;
-                  });
-                },
-              ),
-              const SizedBox(height: 20),
-
-              ElevatedButton(
-                  onPressed: () {
-                    if (_formKey.currentState!.validate()) {
-                      _formKey.currentState!.save();
-                    }
-                  },
-                  child: const Row(
-                    mainAxisSize: MainAxisSize.min,
-                    mainAxisAlignment: MainAxisAlignment.center,
-                    children: [
-                      Icon(Icons.save, size: 25),
-                      SizedBox(
-                        width: 20,
-                        height: 20,
-                      ),
-                      Text(
-                        'Save',
-                        style: TextStyle(
-                          color: Colors.white,
-                          fontSize: 20,
-                          fontWeight: FontWeight.bold,
+                  child: Form(
+                    key: _formKey,
+                    child: ListView(
+                      children: [
+                        const Text(
+                          "Full Name",
+                          style: TextStyle(color: Color(0xffb51837), fontSize: 16),
                         ),
-                      ),
-                    ],
-                  )),
+                        const SizedBox(height: 8),
+                        TextFormField(
+                          controller: nameController,
+                          decoration: const InputDecoration(
+                            prefixIcon: Icon(Icons.person),
+                            hintText: "Enter Full Name",
+                            border: OutlineInputBorder(),
+                          ),
+                          validator: (value) => value!.isEmpty ? 'Please enter donor name' : null,
+                        ),
+                        const SizedBox(height: 16),
+                        const Text(
+                          "Phone Number",
+                          style: TextStyle(color: Color(0xffb51837), fontSize: 16),
+                        ),
+                        const SizedBox(height: 8),
+                        TextFormField(
+                          controller: phoneController,
+                          decoration: const InputDecoration(
+                            hintText: "Enter Phone Number",
+                            prefixIcon: Icon(Icons.call),
+                            border: OutlineInputBorder(),
+                          ),
+                          validator: (value) => value!.isEmpty ? 'Please enter phone number' : null,
+                        ),
+                        const SizedBox(height: 16),
+                        const Text(
+                          "Email",
+                          style: TextStyle(color: Color(0xffb51837), fontSize: 16),
+                        ),
+                        const SizedBox(height: 8),
+                        TextFormField(
+                          controller: emailController,
+                          decoration: const InputDecoration(
+                            hintText: "Enter Email",
+                            prefixIcon: Icon(Icons.email),
+                            border: OutlineInputBorder(),
+                          ),
+                          validator: (value) => value!.isEmpty ? 'Please enter email' : null,
+                        ),
+                        const SizedBox(height: 16),
+                        const Text(
+                          "Address",
+                          style: TextStyle(color: Color(0xffb51837), fontSize: 16),
+                        ),
+                        const SizedBox(height: 8),
+                        TextFormField(
+                          controller: addressController,
+                          decoration: const InputDecoration(
+                            hintText: "Enter Address",
+                            prefixIcon: Icon(Icons.home),
+                            border: OutlineInputBorder(),
+                          ),
+                          validator: (value) => value!.isEmpty ? 'Please enter address' : null,
+                        ),
+                        const SizedBox(height: 16),
+                        const Text(
+                          "City",
+                          style: TextStyle(color: Color(0xffb51837), fontSize: 16),
+                        ),
+                        const SizedBox(height: 8),
+                        DropdownButtonFormField<String>(
+                          value: selectedCity,
+                          onChanged: (String? newValue) {
+                            setState(() {
+                              selectedCity = newValue;
+                            });
+                          },
+                          validator: (value) => value == null ? 'Please select a city' : null,
+                          items: cities.map<DropdownMenuItem<String>>((City city) {
+                            return DropdownMenuItem<String>(
+                              value: city.name,
+                              child: Text(city.name),
+                            );
+                          }).toList(),
+                          decoration: const InputDecoration(
+                            labelText: 'City',
+                            prefixIcon: Icon(Icons.location_city),
+                            border: OutlineInputBorder(),
+                          ),
+                        ),
+                        const SizedBox(height: 16),
+                        const Text(
+                          "Blood Type",
+                          style: TextStyle(color: Color(0xffb51837), fontSize: 16),
+                        ),
+                        const SizedBox(height: 8),
+                        DropdownButtonFormField<String>(
+                          value: selectedBloodType,
+                          onChanged: (String? newValue) {
+                            setState(() {
+                              selectedBloodType = newValue;
+                            });
+                          },
+                          validator: (value) => value == null ? 'Please select blood type' : null,
+                          items: bloodTypes.map<DropdownMenuItem<String>>((String bloodType) {
+                            return DropdownMenuItem<String>(
+                              value: bloodType,
+                              child: Text(bloodType),
+                            );
+                          }).toList(),
+                          decoration: const InputDecoration(
+                            labelText: 'Blood Type',
+                            prefixIcon: Icon(Icons.bloodtype),
+                            border: OutlineInputBorder(),
+                          ),
+                        ),
+                        const SizedBox(height: 16),
+                        const Text(
+                          "Last Donation Date",
+                          style: TextStyle(color: Color(0xffb51837), fontSize: 16),
+                        ),
+                        const SizedBox(height: 8),
+                        TextFormField(
+                          readOnly: true,
+                          decoration: InputDecoration(
+                            hintText: lastDonationDate != null ? lastDonationDate!.toLocal().toString().split(' ')[0] : "Select Date",
+                            prefixIcon: const Icon(Icons.punch_clock),
+                            border: OutlineInputBorder(),
+                          ),
+                          onTap: () async {
+                            DateTime? pickedDate = await showDatePicker(
+                              context: context,
+                              initialDate: DateTime.now(),
+                              firstDate: DateTime(2000),
+                              lastDate: DateTime(2100),
+                            );
+                            if (pickedDate != null) {
+                              setState(() {
+                                lastDonationDate = pickedDate;
+                              });
+                            }
+                          },
+                        ),
+                        const SizedBox(height: 16),
+                        SwitchListTile(
+                          title: const Text('Available for Donation'),
+                          value: availability,
+                          onChanged: (value) {
+                            setState(() {
+                              availability = value;
+                            });
+                          },
+                        ),
+                        const SizedBox(height: 20),
+                        ElevatedButton(
+                          onPressed: () {
+                            if (!_formKey.currentState!.validate()) return;
+
+                            setState(() {
+                              _isLoading = true;
+                            });
+
+                            _formKey.currentState!.save();
+                            registerDonor();
+                          },
+                          style: ElevatedButton.styleFrom(
+                            padding: const EdgeInsets.symmetric(vertical: 15),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(20),
+                            ),
+                            backgroundColor: const Color(0xffb51837),
+                          ),
+                          child: const Text(
+                            "REGISTER",
+                            style: TextStyle(fontSize: 18),
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ),
             ],
           ),
         ),
       ),
     );
+  }
+
+  @override
+  void dispose() {
+    nameController.dispose();
+    phoneController.dispose();
+    emailController.dispose();
+    addressController.dispose();
+    super.dispose();
   }
 }

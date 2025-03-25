@@ -1,6 +1,7 @@
 import 'package:blood_bank/models/user.dart';
 import 'package:blood_bank/pages/donor_screen.dart';
 import 'package:blood_bank/pages/home_screen.dart';
+import 'package:blood_bank/pages/list_donor_screen.dart';
 import 'package:blood_bank/pages/request_screen.dart';
 import 'package:blood_bank/services/user_service.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -15,28 +16,23 @@ class NavScreen extends StatefulWidget {
 
 class _NavScreenState extends State<NavScreen> {
   final UserService _userService = UserService();
-  AppUser? currentUser;
 
   @override
   void initState() {
     super.initState();
-    _loadCurrentUser();
-  }
-
-  void _loadCurrentUser() async {
-    AppUser? user = await _userService.getCurrentUserProfile();
-    setState(() {
-      currentUser = user;
-    });
   }
 
   int _selectedIndex = 0;
 
+  final List<String> _titles = [
+    'Home', // Title for HomeScreen
+    'Donor List', // Title for ListDonorScreen
+    'Request Blood', // Title for RequestScreen
+  ];
+
   final List<Widget> _pages = [
     HomeScreen(),
-    Center(
-      child: Text("Seaching donors"),
-    ),
+    ListDonorScreen(),
     RequestScreen(),
   ];
 
@@ -57,7 +53,7 @@ class _NavScreenState extends State<NavScreen> {
       appBar: AppBar(
         foregroundColor: Colors.white,
         backgroundColor: Colors.red,
-        title: Text(currentUser?.fullName ?? 'Loading...'),
+        title: Text(_titles[_selectedIndex]), // Set title dynamically based on selected screen
       ),
       drawer: Drawer(
         child: ListView(
@@ -68,7 +64,7 @@ class _NavScreenState extends State<NavScreen> {
                 gradient: LinearGradient(
                   colors: [
                     Color(0xffb51837),
-                    Color(0xff301939)
+                    Color(0xff301939),
                   ],
                 ),
               ),

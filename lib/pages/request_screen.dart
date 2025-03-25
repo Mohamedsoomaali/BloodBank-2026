@@ -81,9 +81,6 @@ class _RequestScreenState extends State<RequestScreen> {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      appBar: AppBar(
-        title: const Text('Request Form'),
-      ),
       body: Padding(
         padding: const EdgeInsets.all(16.0),
         child: Form(
