@@ -174,7 +174,7 @@ class _SignInScreenState extends State<SignInScreen> {
                                   Navigator.pushReplacement(
                                     context,
                                     MaterialPageRoute(builder: (context) => const ForgotPasswordScreen()),
-                                  ); // Navigate to ForgotPasswordScreen
+                                  );
                                 },
                                 child: const Text(
                                   "Forget Password",
