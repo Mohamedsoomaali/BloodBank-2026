@@ -63,7 +63,9 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
         hospitalNameController.text = userData['hospitalName'] ?? '';
         contactsController.text = userData['contacts'] ?? '';
         addressController.text = userData['address'] ?? '';
-        cityName = userData['city'] ?? '';
+        if (userData['city'] != null && userData['city'].isNotEmpty) {
+          cityName = userData['city'] ?? '';
+        }
       }
 
       setState(() {});
