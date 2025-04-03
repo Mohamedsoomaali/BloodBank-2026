@@ -41,3 +41,15 @@ app.*.map.json
 /android/app/debug
 /android/app/profile
 /android/app/release
+
+
+# Ignore CMake and Android build files
+android/.gradle/
+android/app/build/
+android/build/
+android/app/.cxx/
+android/.cxx/
+android/.idea/
+*.cmake
+*.ninja
+*.json
