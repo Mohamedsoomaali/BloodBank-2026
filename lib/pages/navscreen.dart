@@ -1,11 +1,11 @@
 import 'package:blood_bank/models/user.dart';
-import 'package:blood_bank/pages/donor_screen.dart';
 import 'package:blood_bank/pages/home_screen.dart';
 import 'package:blood_bank/pages/list_donor_screen.dart';
 import 'package:blood_bank/pages/request_screen.dart';
 import 'package:blood_bank/services/user_service.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
+import 'package:cloud_firestore/cloud_firestore.dart';
 
 class NavScreen extends StatefulWidget {
   const NavScreen({super.key});
@@ -16,10 +16,38 @@ class NavScreen extends StatefulWidget {
 
 class _NavScreenState extends State<NavScreen> {
   final UserService _userService = UserService();
+  String? userName = ''; // Variable to hold the user's name or email
+  bool _isLoading = true; // Loading state to show while fetching user data
 
   @override
   void initState() {
     super.initState();
+    _loadUserProfile(); // Load the user profile when the screen is initialized
+  }
+
+  // Method to load the user profile (full name or email)
+  void _loadUserProfile() async {
+    User? user = FirebaseAuth.instance.currentUser;
+    if (user != null) {
+      try {
+        // Fetch user data from Firestore
+        DocumentSnapshot doc = await FirebaseFirestore.instance.collection('users').doc(user.uid).get();
+
+        if (doc.exists) {
+          var userData = doc.data() as Map<String, dynamic>;
+          setState(() {
+            // Check if fullName is available; otherwise, fallback to email
+            userName = userData['fullName'] ?? user.email;
+            _isLoading = false; // Stop loading after user data is fetched
+          });
+        }
+      } catch (e) {
+        setState(() {
+          userName = user.email; // Fallback to email if fetching fullName fails
+          _isLoading = false;
+        });
+      }
+    }
   }
 
   int _selectedIndex = 0;
@@ -43,7 +71,7 @@ class _NavScreenState extends State<NavScreen> {
   }
 
   void _navigateTo(String route) {
-    Navigator.pop(context); // close drawer
+    Navigator.pop(context); // Close drawer
     Navigator.pushNamed(context, route);
   }
 
@@ -73,6 +101,15 @@ class _NavScreenState extends State<NavScreen> {
                 style: TextStyle(color: Colors.white, fontSize: 24),
               ),
             ),
+            // Display the current user's name or email in the drawer header
+            if (_isLoading)
+              const Center(child: CircularProgressIndicator()) // Show loading while fetching user info
+            else
+              ListTile(
+                title: Text(userName ?? 'Loading...'), // Display user name or email
+                subtitle: Text('Logged in'),
+                leading: Icon(Icons.account_circle),
+              ),
             ListTile(
               leading: Icon(Icons.location_city),
               title: Text('Register City'),

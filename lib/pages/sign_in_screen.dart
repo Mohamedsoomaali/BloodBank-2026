@@ -1,3 +1,4 @@
+import 'package:blood_bank/pages/forgot_password_screen.dart';
 import 'package:blood_bank/pages/navscreen.dart';
 import 'package:blood_bank/pages/signup_screen.dart';
 import 'package:firebase_auth/firebase_auth.dart';
@@ -172,7 +173,7 @@ class _SignInScreenState extends State<SignInScreen> {
                                 onTap: () {
                                   Navigator.pushReplacement(
                                     context,
-                                    MaterialPageRoute(builder: (context) => const SignInScreen()),
+                                    MaterialPageRoute(builder: (context) => const ForgotPasswordScreen()),
                                   ); // Navigate to ForgotPasswordScreen
                                 },
                                 child: const Text(
