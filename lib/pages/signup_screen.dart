@@ -23,27 +23,10 @@ class _SignUpScreenState extends State<SignUpScreen> {
   TextEditingController hospitalNameController = TextEditingController();
   TextEditingController contactsController = TextEditingController();
   TextEditingController addressController = TextEditingController();
-  String? cityName = '';
-  List<City> cities = [];
 
   @override
   void initState() {
     super.initState();
-    _loadCities();
-  }
-
-  void _loadCities() async {
-    setState(() => _isLoading = true);
-    try {
-      cities = await _cityService.getAllCities();
-      cityName = cities.isNotEmpty ? cities.first.name : null;
-      print(cityName);
-    } catch (e) {
-      print("Failed to load cities: $e");
-      // Optionally show error to user
-    } finally {
-      setState(() => _isLoading = false);
-    }
   }
 
   Future<void> registerUser() async {
@@ -54,7 +37,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
         fullName: fullNameController.text,
         mobile: mobileController.text,
         email: emailController.text,
-        city: cityName!,
+        city: '',
         hospitalName: hospitalNameController.text,
         contacts: contactsController.text,
         address: addressController.text,
@@ -187,32 +170,6 @@ class _SignUpScreenState extends State<SignUpScreen> {
                             border: OutlineInputBorder(),
                           ),
                           validator: (value) => value!.isEmpty ? 'Please enter your password' : null,
-                        ),
-                        const SizedBox(height: 16),
-                        const Text(
-                          "City",
-                          style: TextStyle(color: Color(0xffb51837), fontSize: 16),
-                        ),
-                        const SizedBox(height: 8),
-                        DropdownButtonFormField<String>(
-                          value: cityName,
-                          onChanged: (String? newValue) {
-                            setState(() {
-                              cityName = newValue;
-                            });
-                          },
-                          validator: (value) => value == null ? 'Please select a city' : null,
-                          items: cities.map<DropdownMenuItem<String>>((City city) {
-                            return DropdownMenuItem<String>(
-                              value: city.name,
-                              child: Text(city.name),
-                            );
-                          }).toList(),
-                          decoration: const InputDecoration(
-                            labelText: 'City',
-                            prefixIcon: Icon(Icons.location_city),
-                            border: OutlineInputBorder(),
-                          ),
                         ),
                         const SizedBox(height: 16),
                         const Text(

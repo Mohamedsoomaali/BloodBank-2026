@@ -19,7 +19,7 @@ void main() async {
     await Firebase.initializeApp();
   } else {
     await Firebase.initializeApp(
-      options: const FirebaseOptions(apiKey: "AIzaSyBGeCtYeh4sAVb0TCFoNiPesfrfcthxXnc", authDomain: "bloodbank-a0669.firebaseapp.com", projectId: "bloodbank-a0669", storageBucket: "bloodbank-a0669.firebasestorage.app", messagingSenderId: "133183340308", appId: "1:133183340308:web:e972f4a6905aab180ecc01", measurementId: "G-22TD4X8V99"),
+      options: const FirebaseOptions(apiKey: "AIzaSyCpGrQjkVktKt1NWhm5c7PvvN6aTAH6Vxw", authDomain: "bloodbank-56c65.firebaseapp.com", projectId: "bloodbank-56c65", storageBucket: "bloodbank-56c65.firebasestorage.app", messagingSenderId: "197113538561", appId: "1:197113538561:web:4d799d1464d266eeab7800", measurementId: "G-TR0MBBTXC0"),
     );
   }
 

@@ -13,8 +13,8 @@ class SignInScreen extends StatefulWidget {
 
 class _SignInScreenState extends State<SignInScreen> {
   final _formKey = GlobalKey<FormState>();
-  final TextEditingController emailController = TextEditingController(text: "testmailer200@gmail.com");
-  final TextEditingController passwordController = TextEditingController(text: "123456");
+  final TextEditingController emailController = TextEditingController(text: "");
+  final TextEditingController passwordController = TextEditingController(text: "");
   bool _isLoading = false;
 
   Future<void> _signIn() async {
