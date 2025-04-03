@@ -162,15 +162,26 @@ class _SignInScreenState extends State<SignInScreen> {
                             ),
                             validator: (value) => value == null || value.isEmpty ? 'Please enter password' : null,
                           ),
-                          const Row(
+                          Row(
                             mainAxisAlignment: MainAxisAlignment.end,
                             children: [
-                              Text(
-                                "Forget Password",
-                                style: TextStyle(
-                                  color: Color.fromARGB(255, 5, 66, 116),
-                                  fontSize: 18,
-                                  fontWeight: FontWeight.bold,
+                              SizedBox(
+                                height: 20,
+                              ),
+                              GestureDetector(
+                                onTap: () {
+                                  Navigator.pushReplacement(
+                                    context,
+                                    MaterialPageRoute(builder: (context) => const SignInScreen()),
+                                  ); // Navigate to ForgotPasswordScreen
+                                },
+                                child: const Text(
+                                  "Forget Password",
+                                  style: TextStyle(
+                                    color: Color.fromARGB(255, 5, 66, 116),
+                                    fontSize: 18,
+                                    fontWeight: FontWeight.bold,
+                                  ),
                                 ),
                               ),
                             ],
