@@ -281,6 +281,15 @@ class _DonorScreenState extends State<DonorScreen> {
                               });
                             }
                           },
+                          validator: (value) {
+                            if (lastDonationDate == null) {
+                              return 'Please select a donation date';
+                            }
+                            if (lastDonationDate!.isAfter(DateTime.now())) {
+                              return 'Donation date cannot be greater than today';
+                            }
+                            return null; // No error if date is valid
+                          },
                         ),
                         const SizedBox(height: 16),
                         SwitchListTile(
