@@ -5,6 +5,7 @@ import 'package:blood_bank/services/DonorService.dart';
 import 'package:blood_bank/services/city_services.dart';
 import 'package:blood_bank/utils/loading_indicator.dart';
 import 'package:flutter/material.dart';
+import 'package:url_launcher/url_launcher.dart'; // Import url_launcher
 
 class DonorScreen extends StatefulWidget {
   const DonorScreen({super.key});
@@ -91,6 +92,16 @@ class _DonorScreenState extends State<DonorScreen> {
       setState(() {
         _isLoading = false; // Stop loading
       });
+    }
+  }
+
+  // Method to launch phone dialer
+  void _launchPhone(String phone) async {
+    final Uri phoneUrl = Uri(scheme: 'tel', path: phone);
+    if (await canLaunch(phoneUrl.toString())) {
+      await launch(phoneUrl.toString());
+    } else {
+      throw 'Could not launch phone number $phone';
     }
   }
 
