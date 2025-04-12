@@ -1,6 +1,7 @@
 import 'package:blood_bank/pages/donor_screen.dart';
 import 'package:blood_bank/pages/signup_screen.dart';
 import 'package:blood_bank/pages/sign_in_screen.dart';
+import 'package:blood_bank/pages/public_request_screen.dart'; // Import the public request screen
 import 'package:flutter/material.dart';
 
 class Welcomescreen extends StatefulWidget {
@@ -51,7 +52,7 @@ class _WelcomescreenState extends State<Welcomescreen> {
               ),
               const SizedBox(height: 60),
               const Text(
-                "Save your self and donate your blood",
+                "Save yourself and donate your blood",
                 style: TextStyle(
                   color: Colors.white,
                   fontSize: 20,
@@ -124,6 +125,44 @@ class _WelcomescreenState extends State<Welcomescreen> {
                       style: TextStyle(
                         color: Colors.red,
                         fontSize: 15,
+                        fontWeight: FontWeight.bold,
+                      ),
+                    ),
+                  ),
+                ),
+              ),
+              const SizedBox(height: 30),
+
+              // Button to navigate to Public Requests
+              GestureDetector(
+                onTap: () {
+                  Navigator.push(
+                    context,
+                    MaterialPageRoute(builder: (context) => PublicRequestScreen()),
+                  );
+                },
+                child: Container(
+                  padding: const EdgeInsets.only(top: 12.0, bottom: 12.0),
+                  margin: const EdgeInsets.symmetric(horizontal: 20),
+                  width: MediaQuery.of(context).size.width * 0.5,
+                  decoration: BoxDecoration(
+                    color: Colors.white,
+                    borderRadius: BorderRadius.circular(30),
+                    boxShadow: [
+                      BoxShadow(
+                        color: Colors.black.withOpacity(0.2),
+                        spreadRadius: 1,
+                        blurRadius: 5,
+                        offset: const Offset(0, 3),
+                      ),
+                    ],
+                  ),
+                  child: const Center(
+                    child: Text(
+                      "View Public Requests",
+                      style: TextStyle(
+                        color: Colors.red,
+                        fontSize: 16,
                         fontWeight: FontWeight.bold,
                       ),
                     ),

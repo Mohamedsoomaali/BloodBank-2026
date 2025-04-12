@@ -3,11 +3,12 @@ import 'package:blood_bank/pages/donor_screen.dart';
 import 'package:blood_bank/pages/forgot_password_screen.dart';
 import 'package:blood_bank/pages/list_city_screen.dart';
 import 'package:blood_bank/pages/navscreen.dart';
+import 'package:blood_bank/pages/request_list_screen%20.dart';
 import 'package:blood_bank/pages/signup_screen.dart';
 
 import 'package:blood_bank/pages/update_profile_screen.dart';
 import 'package:blood_bank/pages/welcome.screen.dart';
-import 'package:blood_bank/pages/request_screen.dart';
+import 'package:blood_bank/pages/add_request_form_screen.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:firebase_core/firebase_core.dart';
 import 'package:flutter/foundation.dart';
@@ -72,7 +73,8 @@ class MainApp extends StatelessWidget {
           '/login': (context) => const SignUpScreen(),
           '/nav': (context) => const NavScreen(),
           '/donors': (context) => DonorScreen(),
-          '/request': (context) => RequestScreen(),
+          '/request': (context) => AddRequestFormScreen(),
+          '/list-request': (context) => RequestListScreen(),
           '/cities': (context) => ListCityScreen(),
           '/register-city': (context) => ListCityScreen(),
           '/forgot-password': (context) => const ForgotPasswordScreen(),

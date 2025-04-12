@@ -1,7 +1,8 @@
 import 'package:blood_bank/models/user.dart';
 import 'package:blood_bank/pages/home_screen.dart';
 import 'package:blood_bank/pages/list_donor_screen.dart';
-import 'package:blood_bank/pages/request_screen.dart';
+import 'package:blood_bank/pages/request_list_screen%20.dart';
+import 'package:blood_bank/pages/add_request_form_screen.dart';
 import 'package:blood_bank/services/user_service.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
@@ -61,7 +62,7 @@ class _NavScreenState extends State<NavScreen> {
   final List<Widget> _pages = [
     HomeScreen(),
     ListDonorScreen(),
-    RequestScreen(),
+    RequestListScreen(),
   ];
 
   void _onItemTapped(int index) {
