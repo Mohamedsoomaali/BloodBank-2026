@@ -90,7 +90,7 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
       User? user = FirebaseAuth.instance.currentUser;
       if (user == null) {
         ScaffoldMessenger.of(context).showSnackBar(
-          SnackBar(
+          const SnackBar(
             content: Text('No user is logged in!'),
             backgroundColor: Colors.red,
           ),
@@ -102,7 +102,7 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
       await FirebaseFirestore.instance.collection('users').doc(user.uid).update(updatedUser);
 
       ScaffoldMessenger.of(context).showSnackBar(
-        SnackBar(
+        const SnackBar(
           content: Text('Profile updated successfully!'),
           backgroundColor: Colors.green,
         ),
@@ -207,7 +207,7 @@ class _UpdateProfileScreenState extends State<UpdateProfileScreen> {
                         ),
                         const SizedBox(height: 8),
                         DropdownButtonFormField<String>(
-                          value: cityName,
+                          initialValue: cityName,
                           onChanged: (String? newValue) {
                             setState(() {
                               cityName = newValue;

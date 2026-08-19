@@ -12,7 +12,8 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
   final _formKey = GlobalKey<FormState>();
   final TextEditingController oldPasswordController = TextEditingController();
   final TextEditingController newPasswordController = TextEditingController();
-  final TextEditingController confirmPasswordController = TextEditingController();
+  final TextEditingController confirmPasswordController =
+      TextEditingController();
   bool _isLoading = false;
 
   Future<void> _changePassword() async {
@@ -114,7 +115,9 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                       border: OutlineInputBorder(),
                     ),
                     validator: (value) {
-                      return value == null || value.isEmpty ? 'Please enter current password' : null;
+                      return value == null || value.isEmpty
+                          ? 'Please enter current password'
+                          : null;
                     },
                   ),
                   const SizedBox(height: 20),
@@ -136,7 +139,9 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
                       border: OutlineInputBorder(),
                     ),
                     validator: (value) {
-                      return value == null || value.isEmpty ? 'Please enter new password' : null;
+                      return value == null || value.isEmpty
+                          ? 'Please enter new password'
+                          : null;
                     },
                   ),
                   const SizedBox(height: 20),
@@ -203,7 +208,7 @@ class _ChangePasswordScreenState extends State<ChangePasswordScreen> {
           ),
           if (_isLoading)
             Container(
-              color: Colors.black.withOpacity(0.3),
+              color: Colors.black.withValues(alpha: 0.3),
               child: const Center(
                 child: CircularProgressIndicator(
                   color: Color(0xffb51837),

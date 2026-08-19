@@ -6,7 +6,7 @@ class CityService {
 
   Future<List<City>> getAllCities() async {
     final snapshot = await _firestore.collection('cities').orderBy('name').get();
-    return snapshot.docs.map((doc) => City.fromFirestore(doc.data() as Map<String, dynamic>, doc.id)).toList();
+    return snapshot.docs.map((doc) => City.fromFirestore(doc.data(), doc.id)).toList();
   }
 
   Future<void> addCity(String cityName) async {

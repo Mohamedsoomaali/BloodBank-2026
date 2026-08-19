@@ -101,7 +101,8 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                 const SizedBox(height: 40),
                 Expanded(
                   child: Container(
-                    padding: const EdgeInsets.only(top: 50, left: 30, right: 30),
+                    padding:
+                        const EdgeInsets.only(top: 50, left: 30, right: 30),
                     width: MediaQuery.of(context).size.width,
                     decoration: const BoxDecoration(
                       color: Colors.white,
@@ -131,7 +132,9 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                               prefixIcon: Icon(Icons.email),
                               border: OutlineInputBorder(),
                             ),
-                            validator: (value) => value == null || value.isEmpty ? 'Please enter email' : null,
+                            validator: (value) => value == null || value.isEmpty
+                                ? 'Please enter email'
+                                : null,
                           ),
                           const SizedBox(height: 40),
                           GestureDetector(
@@ -169,7 +172,8 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
                             children: [
                               GestureDetector(
                                 onTap: () {
-                                  Navigator.pushReplacementNamed(context, '/login');
+                                  Navigator.pushReplacementNamed(
+                                      context, '/login');
                                 },
                                 child: const Text(
                                   "Back to Sign In",
@@ -192,7 +196,7 @@ class _ForgotPasswordScreenState extends State<ForgotPasswordScreen> {
           ),
           if (_isLoading)
             Container(
-              color: Colors.black.withOpacity(0.3),
+              color: Colors.black.withValues(alpha: 0.3),
               child: const Center(
                 child: CircularProgressIndicator(
                   color: Color(0xffb51837),

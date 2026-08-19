@@ -12,7 +12,7 @@ class DonorService {
       return querySnapshot.docs.map((doc) => Donor.fromMap(doc.data())).toList();
     } catch (e) {
       print("Error fetching donors: $e");
-      throw e;
+      rethrow;
     }
   }
 
@@ -31,7 +31,7 @@ class DonorService {
       await _firestore.collection('donors').add(donor.toMap());
     } catch (e) {
       print("Error registering donor: $e");
-      throw e;
+      rethrow;
     }
   }
 
@@ -50,7 +50,7 @@ class DonorService {
       }
     } catch (e) {
       print("Error finding donor by phone: $e");
-      throw e;
+      rethrow;
     }
   }
 }

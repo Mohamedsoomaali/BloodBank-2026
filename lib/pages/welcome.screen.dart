@@ -1,5 +1,4 @@
 import 'package:blood_bank/pages/donor_screen.dart';
-import 'package:blood_bank/pages/signup_screen.dart';
 import 'package:blood_bank/pages/sign_in_screen.dart';
 import 'package:blood_bank/pages/public_request_screen.dart'; // Import the public request screen
 import 'package:flutter/material.dart';
@@ -21,11 +20,7 @@ class _WelcomescreenState extends State<Welcomescreen> {
         width: MediaQuery.of(context).size.width,
         decoration: const BoxDecoration(
           gradient: LinearGradient(
-            colors: [
-              Color(0xffb51837),
-              Color(0xff661c3a),
-              Color(0xff301939)
-            ],
+            colors: [Color(0xffb51837), Color(0xff661c3a), Color(0xff301939)],
             begin: Alignment.topLeft,
             end: Alignment.topRight,
           ),
@@ -64,7 +59,8 @@ class _WelcomescreenState extends State<Welcomescreen> {
                 onTap: () {
                   Navigator.push(
                     context,
-                    MaterialPageRoute(builder: (context) => DonorScreen()),
+                    MaterialPageRoute(
+                        builder: (context) => const DonorScreen()),
                   );
                 },
                 child: Container(
@@ -76,7 +72,7 @@ class _WelcomescreenState extends State<Welcomescreen> {
                     borderRadius: BorderRadius.circular(30),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withOpacity(0.2),
+                        color: Colors.black.withValues(alpha: 0.2),
                         spreadRadius: 1,
                         blurRadius: 5,
                         offset: const Offset(0, 3),
@@ -100,7 +96,8 @@ class _WelcomescreenState extends State<Welcomescreen> {
                 onTap: () {
                   Navigator.push(
                     context,
-                    MaterialPageRoute(builder: (context) => const SignInScreen()),
+                    MaterialPageRoute(
+                        builder: (context) => const SignInScreen()),
                   );
                 },
                 child: Container(
@@ -112,7 +109,7 @@ class _WelcomescreenState extends State<Welcomescreen> {
                     borderRadius: BorderRadius.circular(30),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withOpacity(0.2),
+                        color: Colors.black.withValues(alpha: 0.2),
                         spreadRadius: 1,
                         blurRadius: 5,
                         offset: const Offset(0, 3),
@@ -138,7 +135,8 @@ class _WelcomescreenState extends State<Welcomescreen> {
                 onTap: () {
                   Navigator.push(
                     context,
-                    MaterialPageRoute(builder: (context) => PublicRequestScreen()),
+                    MaterialPageRoute(
+                        builder: (context) => const PublicRequestScreen()),
                   );
                 },
                 child: Container(
@@ -150,7 +148,7 @@ class _WelcomescreenState extends State<Welcomescreen> {
                     borderRadius: BorderRadius.circular(30),
                     boxShadow: [
                       BoxShadow(
-                        color: Colors.black.withOpacity(0.2),
+                        color: Colors.black.withValues(alpha: 0.2),
                         spreadRadius: 1,
                         blurRadius: 5,
                         offset: const Offset(0, 3),

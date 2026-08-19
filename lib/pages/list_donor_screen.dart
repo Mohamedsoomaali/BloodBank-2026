@@ -4,6 +4,8 @@ import 'package:blood_bank/utils/loading_indicator.dart';
 import 'package:flutter/material.dart';
 
 class ListDonorScreen extends StatefulWidget {
+  const ListDonorScreen({super.key});
+
   @override
   _ListDonorScreenState createState() => _ListDonorScreenState();
 }
@@ -84,7 +86,7 @@ class _ListDonorScreenState extends State<ListDonorScreen> {
                   prefixIcon: const Icon(Icons.search),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(20),
-                    borderSide: BorderSide(color: Colors.grey),
+                    borderSide: const BorderSide(color: Colors.grey),
                   ),
                 ),
               ),
@@ -141,7 +143,7 @@ class _ListDonorScreenState extends State<ListDonorScreen> {
                       horizontal: 15,
                       vertical: 10,
                     ),
-                    leading: CircleAvatar(
+                    leading: const CircleAvatar(
                       backgroundImage: NetworkImage(
                         'https://via.placeholder.com/150', // Replace with donor's actual image URL
                       ),

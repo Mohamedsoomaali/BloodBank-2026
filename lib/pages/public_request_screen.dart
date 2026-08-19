@@ -4,6 +4,8 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 
 class PublicRequestScreen extends StatefulWidget {
+  const PublicRequestScreen({super.key});
+
   @override
   _PublicRequestScreenState createState() => _PublicRequestScreenState();
 }
@@ -183,7 +185,7 @@ class _PublicRequestScreenState extends State<PublicRequestScreen> {
       appBar: AppBar(
         backgroundColor: Colors.white,
         title: TextFormField(
-          decoration: InputDecoration(
+          decoration: const InputDecoration(
             labelText: 'Search to filter ...',
             prefixIcon: Icon(Icons.search),
             border: OutlineInputBorder(),
@@ -220,13 +222,13 @@ class _PublicRequestScreenState extends State<PublicRequestScreen> {
                                   crossAxisAlignment: CrossAxisAlignment.start,
                                   children: [
                                     Text('Hospital: ${request['hospitalName']}'),
-                                    Divider(),
+                                    const Divider(),
                                     Text('City: ${request['city']}'),
-                                    Divider(),
+                                    const Divider(),
                                     Text('Request Date: ${requestDate.toLocal().toString().split(' ')[0]}'),
-                                    Divider(),
+                                    const Divider(),
                                     Text('Total Donors: $totalDonors'), // Display total donors here
-                                    Divider(),
+                                    const Divider(),
                                     Row(
                                       crossAxisAlignment: CrossAxisAlignment.end,
                                       mainAxisAlignment: MainAxisAlignment.end,

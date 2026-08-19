@@ -14,7 +14,8 @@ class SignInScreen extends StatefulWidget {
 class _SignInScreenState extends State<SignInScreen> {
   final _formKey = GlobalKey<FormState>();
   final TextEditingController emailController = TextEditingController(text: "");
-  final TextEditingController passwordController = TextEditingController(text: "");
+  final TextEditingController passwordController =
+      TextEditingController(text: "");
   bool _isLoading = false;
 
   Future<void> _signIn() async {
@@ -30,7 +31,7 @@ class _SignInScreenState extends State<SignInScreen> {
 
       Navigator.pushReplacement(
         context,
-        MaterialPageRoute(builder: (context) => NavScreen()),
+        MaterialPageRoute(builder: (context) => const NavScreen()),
       );
     } on FirebaseAuthException catch (e) {
       String errorMessage;
@@ -111,7 +112,8 @@ class _SignInScreenState extends State<SignInScreen> {
                 const SizedBox(height: 40),
                 Expanded(
                   child: Container(
-                    padding: const EdgeInsets.only(top: 50, left: 30, right: 30),
+                    padding:
+                        const EdgeInsets.only(top: 50, left: 30, right: 30),
                     width: MediaQuery.of(context).size.width,
                     decoration: const BoxDecoration(
                       color: Colors.white,
@@ -141,7 +143,9 @@ class _SignInScreenState extends State<SignInScreen> {
                               prefixIcon: Icon(Icons.email),
                               border: OutlineInputBorder(),
                             ),
-                            validator: (value) => value == null || value.isEmpty ? 'Please enter email' : null,
+                            validator: (value) => value == null || value.isEmpty
+                                ? 'Please enter email'
+                                : null,
                           ),
                           const SizedBox(height: 20),
                           const Text(
@@ -161,19 +165,23 @@ class _SignInScreenState extends State<SignInScreen> {
                               prefixIcon: Icon(Icons.password),
                               border: OutlineInputBorder(),
                             ),
-                            validator: (value) => value == null || value.isEmpty ? 'Please enter password' : null,
+                            validator: (value) => value == null || value.isEmpty
+                                ? 'Please enter password'
+                                : null,
                           ),
                           Row(
                             mainAxisAlignment: MainAxisAlignment.end,
                             children: [
-                              SizedBox(
+                              const SizedBox(
                                 height: 20,
                               ),
                               GestureDetector(
                                 onTap: () {
                                   Navigator.pushReplacement(
                                     context,
-                                    MaterialPageRoute(builder: (context) => const ForgotPasswordScreen()),
+                                    MaterialPageRoute(
+                                        builder: (context) =>
+                                            const ForgotPasswordScreen()),
                                   );
                                 },
                                 child: const Text(
@@ -226,14 +234,18 @@ class _SignInScreenState extends State<SignInScreen> {
                                 children: [
                                   const Text(
                                     "Don't have account?",
-                                    style: TextStyle(color: Colors.black54, fontSize: 15, fontWeight: FontWeight.w300),
+                                    style: TextStyle(
+                                        color: Colors.black54,
+                                        fontSize: 15,
+                                        fontWeight: FontWeight.w300),
                                   ),
                                   GestureDetector(
                                     onTap: () {
                                       Navigator.push(
                                         context,
                                         MaterialPageRoute(
-                                          builder: (context) => const SignUpScreen(),
+                                          builder: (context) =>
+                                              const SignUpScreen(),
                                         ),
                                       );
                                     },
@@ -260,7 +272,7 @@ class _SignInScreenState extends State<SignInScreen> {
           ),
           if (_isLoading)
             Container(
-              color: Colors.black.withOpacity(0.3),
+              color: Colors.black.withValues(alpha: 0.3),
               child: const Center(
                 child: CircularProgressIndicator(
                   color: Color(0xffb51837),

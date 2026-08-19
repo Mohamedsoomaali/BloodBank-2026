@@ -1,8 +1,6 @@
-import 'package:blood_bank/models/user.dart';
 import 'package:blood_bank/pages/home_screen.dart';
 import 'package:blood_bank/pages/list_donor_screen.dart';
 import 'package:blood_bank/pages/request_list_screen%20.dart';
-import 'package:blood_bank/pages/add_request_form_screen.dart';
 import 'package:blood_bank/services/user_service.dart';
 import 'package:firebase_auth/firebase_auth.dart';
 import 'package:flutter/material.dart';
@@ -32,7 +30,10 @@ class _NavScreenState extends State<NavScreen> {
     if (user != null) {
       try {
         // Fetch user data from Firestore
-        DocumentSnapshot doc = await FirebaseFirestore.instance.collection('users').doc(user.uid).get();
+        DocumentSnapshot doc = await FirebaseFirestore.instance
+            .collection('users')
+            .doc(user.uid)
+            .get();
 
         if (doc.exists) {
           var userData = doc.data() as Map<String, dynamic>;
@@ -60,9 +61,9 @@ class _NavScreenState extends State<NavScreen> {
   ];
 
   final List<Widget> _pages = [
-    HomeScreen(),
-    ListDonorScreen(),
-    RequestListScreen(),
+    const HomeScreen(),
+    const ListDonorScreen(),
+    const RequestListScreen(),
   ];
 
   void _onItemTapped(int index) {
@@ -82,7 +83,8 @@ class _NavScreenState extends State<NavScreen> {
       appBar: AppBar(
         foregroundColor: Colors.white,
         backgroundColor: Colors.red,
-        title: Text(_titles[_selectedIndex]), // Set title dynamically based on selected screen
+        title: Text(_titles[
+            _selectedIndex]), // Set title dynamically based on selected screen
       ),
       drawer: Drawer(
         child: ListView(
@@ -104,26 +106,29 @@ class _NavScreenState extends State<NavScreen> {
             ),
             // Display the current user's name or email in the drawer header
             if (_isLoading)
-              const Center(child: CircularProgressIndicator()) // Show loading while fetching user info
+              const Center(
+                  child:
+                      CircularProgressIndicator()) // Show loading while fetching user info
             else
               ListTile(
-                title: Text(userName ?? 'Loading...'), // Display user name or email
-                subtitle: Text('Logged in'),
-                leading: Icon(Icons.account_circle),
+                title: Text(
+                    userName ?? 'Loading...'), // Display user name or email
+                subtitle: const Text('Logged in'),
+                leading: const Icon(Icons.account_circle),
               ),
             ListTile(
-              leading: Icon(Icons.location_city),
-              title: Text('Register City'),
+              leading: const Icon(Icons.location_city),
+              title: const Text('Register City'),
               onTap: () => _navigateTo('/register-city'),
             ),
             ListTile(
-              leading: Icon(Icons.person),
-              title: Text('Update Profile'),
+              leading: const Icon(Icons.person),
+              title: const Text('Update Profile'),
               onTap: () => _navigateTo('/update-profile'),
             ),
             ListTile(
-              leading: Icon(Icons.lock),
-              title: Text('Change Password'),
+              leading: const Icon(Icons.lock),
+              title: const Text('Change Password'),
               onTap: () => _navigateTo('/change-password'),
             ),
             const Divider(),
@@ -133,7 +138,8 @@ class _NavScreenState extends State<NavScreen> {
               onTap: () async {
                 Navigator.pop(context);
                 await FirebaseAuth.instance.signOut();
-                Navigator.pushNamedAndRemoveUntil(context, '/welcome', (route) => false);
+                Navigator.pushNamedAndRemoveUntil(
+                    context, '/welcome', (route) => false);
               },
             ),
           ],
@@ -147,7 +153,8 @@ class _NavScreenState extends State<NavScreen> {
         items: const [
           BottomNavigationBarItem(icon: Icon(Icons.home), label: 'Home'),
           BottomNavigationBarItem(icon: Icon(Icons.people), label: 'Donors'),
-          BottomNavigationBarItem(icon: Icon(Icons.bloodtype), label: 'Request'),
+          BottomNavigationBarItem(
+              icon: Icon(Icons.bloodtype), label: 'Request'),
         ],
       ),
     );

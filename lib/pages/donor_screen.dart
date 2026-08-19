@@ -73,7 +73,7 @@ class _DonorScreenState extends State<DonorScreen> {
 
       await donorService.registerDonor(newDonor);
 
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
         content: Text('Donor Registration Successful!'),
         backgroundColor: Colors.green,
       ));
@@ -116,11 +116,7 @@ class _DonorScreenState extends State<DonorScreen> {
           width: MediaQuery.of(context).size.width,
           decoration: const BoxDecoration(
             gradient: LinearGradient(
-              colors: [
-                Color(0xffb51837),
-                Color(0xff661c3a),
-                Color(0xff301939)
-              ],
+              colors: [Color(0xffb51837), Color(0xff661c3a), Color(0xff301939)],
               begin: Alignment.topLeft,
               end: Alignment.topRight,
             ),
@@ -142,7 +138,8 @@ class _DonorScreenState extends State<DonorScreen> {
               const SizedBox(height: 40),
               Expanded(
                 child: Container(
-                  padding: const EdgeInsets.symmetric(horizontal: 30, vertical: 20),
+                  padding:
+                      const EdgeInsets.symmetric(horizontal: 30, vertical: 20),
                   width: MediaQuery.of(context).size.width,
                   decoration: const BoxDecoration(
                     color: Colors.white,
@@ -157,7 +154,8 @@ class _DonorScreenState extends State<DonorScreen> {
                       children: [
                         const Text(
                           "Full Name",
-                          style: TextStyle(color: Color(0xffb51837), fontSize: 16),
+                          style:
+                              TextStyle(color: Color(0xffb51837), fontSize: 16),
                         ),
                         const SizedBox(height: 8),
                         TextFormField(
@@ -167,12 +165,14 @@ class _DonorScreenState extends State<DonorScreen> {
                             hintText: "Enter Full Name",
                             border: OutlineInputBorder(),
                           ),
-                          validator: (value) => value!.isEmpty ? 'Please enter donor name' : null,
+                          validator: (value) =>
+                              value!.isEmpty ? 'Please enter donor name' : null,
                         ),
                         const SizedBox(height: 16),
                         const Text(
                           "Phone Number",
-                          style: TextStyle(color: Color(0xffb51837), fontSize: 16),
+                          style:
+                              TextStyle(color: Color(0xffb51837), fontSize: 16),
                         ),
                         const SizedBox(height: 8),
                         TextFormField(
@@ -182,12 +182,15 @@ class _DonorScreenState extends State<DonorScreen> {
                             prefixIcon: Icon(Icons.call),
                             border: OutlineInputBorder(),
                           ),
-                          validator: (value) => value!.isEmpty ? 'Please enter phone number' : null,
+                          validator: (value) => value!.isEmpty
+                              ? 'Please enter phone number'
+                              : null,
                         ),
                         const SizedBox(height: 16),
                         const Text(
                           "Email",
-                          style: TextStyle(color: Color(0xffb51837), fontSize: 16),
+                          style:
+                              TextStyle(color: Color(0xffb51837), fontSize: 16),
                         ),
                         const SizedBox(height: 8),
                         TextFormField(
@@ -197,12 +200,14 @@ class _DonorScreenState extends State<DonorScreen> {
                             prefixIcon: Icon(Icons.email),
                             border: OutlineInputBorder(),
                           ),
-                          validator: (value) => value!.isEmpty ? 'Please enter email' : null,
+                          validator: (value) =>
+                              value!.isEmpty ? 'Please enter email' : null,
                         ),
                         const SizedBox(height: 16),
                         const Text(
                           "Address",
-                          style: TextStyle(color: Color(0xffb51837), fontSize: 16),
+                          style:
+                              TextStyle(color: Color(0xffb51837), fontSize: 16),
                         ),
                         const SizedBox(height: 8),
                         TextFormField(
@@ -212,23 +217,27 @@ class _DonorScreenState extends State<DonorScreen> {
                             prefixIcon: Icon(Icons.home),
                             border: OutlineInputBorder(),
                           ),
-                          validator: (value) => value!.isEmpty ? 'Please enter address' : null,
+                          validator: (value) =>
+                              value!.isEmpty ? 'Please enter address' : null,
                         ),
                         const SizedBox(height: 16),
                         const Text(
                           "City",
-                          style: TextStyle(color: Color(0xffb51837), fontSize: 16),
+                          style:
+                              TextStyle(color: Color(0xffb51837), fontSize: 16),
                         ),
                         const SizedBox(height: 8),
                         DropdownButtonFormField<String>(
-                          value: selectedCity,
+                          initialValue: selectedCity,
                           onChanged: (String? newValue) {
                             setState(() {
                               selectedCity = newValue;
                             });
                           },
-                          validator: (value) => value == null ? 'Please select a city' : null,
-                          items: cities.map<DropdownMenuItem<String>>((City city) {
+                          validator: (value) =>
+                              value == null ? 'Please select a city' : null,
+                          items:
+                              cities.map<DropdownMenuItem<String>>((City city) {
                             return DropdownMenuItem<String>(
                               value: city.name,
                               child: Text(city.name),
@@ -243,18 +252,21 @@ class _DonorScreenState extends State<DonorScreen> {
                         const SizedBox(height: 16),
                         const Text(
                           "Blood Type",
-                          style: TextStyle(color: Color(0xffb51837), fontSize: 16),
+                          style:
+                              TextStyle(color: Color(0xffb51837), fontSize: 16),
                         ),
                         const SizedBox(height: 8),
                         DropdownButtonFormField<String>(
-                          value: selectedBloodType,
+                          initialValue: selectedBloodType,
                           onChanged: (String? newValue) {
                             setState(() {
                               selectedBloodType = newValue;
                             });
                           },
-                          validator: (value) => value == null ? 'Please select blood type' : null,
-                          items: bloodTypes.map<DropdownMenuItem<String>>((String bloodType) {
+                          validator: (value) =>
+                              value == null ? 'Please select blood type' : null,
+                          items: bloodTypes.map<DropdownMenuItem<String>>(
+                              (String bloodType) {
                             return DropdownMenuItem<String>(
                               value: bloodType,
                               child: Text(bloodType),
@@ -269,15 +281,21 @@ class _DonorScreenState extends State<DonorScreen> {
                         const SizedBox(height: 16),
                         const Text(
                           "Last Donation Date",
-                          style: TextStyle(color: Color(0xffb51837), fontSize: 16),
+                          style:
+                              TextStyle(color: Color(0xffb51837), fontSize: 16),
                         ),
                         const SizedBox(height: 8),
                         TextFormField(
                           readOnly: true,
                           decoration: InputDecoration(
-                            hintText: lastDonationDate != null ? lastDonationDate!.toLocal().toString().split(' ')[0] : "Select Date",
+                            hintText: lastDonationDate != null
+                                ? lastDonationDate!
+                                    .toLocal()
+                                    .toString()
+                                    .split(' ')[0]
+                                : "Select Date",
                             prefixIcon: const Icon(Icons.punch_clock),
-                            border: OutlineInputBorder(),
+                            border: const OutlineInputBorder(),
                           ),
                           onTap: () async {
                             DateTime? pickedDate = await showDatePicker(
@@ -299,6 +317,14 @@ class _DonorScreenState extends State<DonorScreen> {
                             if (lastDonationDate!.isAfter(DateTime.now())) {
                               return 'Donation date cannot be greater than today';
                             }
+                            final now = DateTime.now();
+                            final difference =
+                                now.difference(lastDonationDate!).inDays;
+
+                            if (difference < 90) {
+                              return 'You must wait at least 3 months between donations';
+                            }
+
                             return null; // No error if date is valid
                           },
                         ),

@@ -1,4 +1,3 @@
-import 'package:blood_bank/models/city.dart';
 import 'package:blood_bank/models/user.dart';
 import 'package:blood_bank/services/city_services.dart';
 import 'package:blood_bank/services/user_service.dart';
@@ -45,7 +44,7 @@ class _SignUpScreenState extends State<SignUpScreen> {
 
       await userService.registerUser(newUser, passwordController.text);
 
-      ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+      ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
         content: Text('Registration Successful!'),
         backgroundColor: Colors.green,
       ));

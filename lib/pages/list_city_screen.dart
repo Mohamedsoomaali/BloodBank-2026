@@ -4,6 +4,8 @@ import 'package:flutter/material.dart';
 import 'package:blood_bank/utils/loading_indicator.dart';
 
 class ListCityScreen extends StatefulWidget {
+  const ListCityScreen({super.key});
+
   @override
   _ListCityScreenState createState() => _ListCityScreenState();
 }
@@ -20,10 +22,10 @@ class _ListCityScreenState extends State<ListCityScreen> {
       child: Scaffold(
         appBar: AppBar(
           foregroundColor: Colors.white,
-          title: Text('Cities'),
+          title: const Text('Cities'),
           actions: [
             IconButton(
-              icon: Icon(
+              icon: const Icon(
                 Icons.add,
                 color: Colors.white,
               ),
@@ -48,11 +50,11 @@ class _ListCityScreenState extends State<ListCityScreen> {
 
             return ListView.separated(
               itemCount: snapshot.data!.length,
-              separatorBuilder: (context, index) => Divider(color: Colors.grey),
+              separatorBuilder: (context, index) => const Divider(color: Colors.grey),
               itemBuilder: (context, index) {
                 var city = snapshot.data![index];
                 return ListTile(
-                  title: Text(city.name, style: TextStyle(color: Colors.black)),
+                  title: Text(city.name, style: const TextStyle(color: Colors.black)),
                   trailing: IconButton(
                     icon: Icon(Icons.delete, color: Colors.red[800]),
                     onPressed: () => _confirmDeleteCity(city.id, city.name),
@@ -71,22 +73,22 @@ class _ListCityScreenState extends State<ListCityScreen> {
       context: context,
       builder: (context) {
         return AlertDialog(
-          title: Text('Add New City'),
+          title: const Text('Add New City'),
           content: TextField(
             controller: _cityController,
-            decoration: InputDecoration(hintText: 'Enter city name'),
+            decoration: const InputDecoration(hintText: 'Enter city name'),
           ),
           actions: [
             TextButton(
               onPressed: () {
                 Navigator.of(context).pop();
               },
-              child: Text('Cancel'),
+              child: const Text('Cancel'),
             ),
             TextButton(
               onPressed: () {
                 if (_cityController.text.trim().isEmpty) {
-                  ScaffoldMessenger.of(context).showSnackBar(SnackBar(
+                  ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
                     content: Text('City name cannot be empty.'),
                     backgroundColor: Colors.red,
                   ));
@@ -103,7 +105,7 @@ class _ListCityScreenState extends State<ListCityScreen> {
                   ));
                 }).whenComplete(() => setState(() => _isLoading = false));
               },
-              child: Text('Add'),
+              child: const Text('Add'),
             ),
           ],
         );
@@ -116,12 +118,12 @@ class _ListCityScreenState extends State<ListCityScreen> {
       context: context,
       builder: (context) {
         return AlertDialog(
-          title: Text('Delete City'),
+          title: const Text('Delete City'),
           content: Text('Are you sure you want to delete $name?'),
           actions: [
             TextButton(
               onPressed: () => Navigator.of(context).pop(),
-              child: Text('Cancel'),
+              child: const Text('Cancel'),
             ),
             TextButton(
               onPressed: () {
@@ -135,7 +137,7 @@ class _ListCityScreenState extends State<ListCityScreen> {
                   ));
                 }).whenComplete(() => setState(() => _isLoading = false));
               },
-              child: Text('Delete'),
+              child: const Text('Delete'),
             ),
           ],
         );

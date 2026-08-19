@@ -2,6 +2,8 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 
 class RequestListScreen extends StatefulWidget {
+  const RequestListScreen({super.key});
+
   @override
   _RequestListScreenState createState() => _RequestListScreenState();
 }
@@ -103,7 +105,7 @@ class _RequestListScreenState extends State<RequestListScreen> {
               child: TextFormField(
                 decoration: InputDecoration(
                   labelText: 'Search by patient name',
-                  prefixIcon: Icon(Icons.search),
+                  prefixIcon: const Icon(Icons.search),
                   border: OutlineInputBorder(
                     borderRadius: BorderRadius.circular(12),
                   ),
@@ -140,18 +142,18 @@ class _RequestListScreenState extends State<RequestListScreen> {
                                     children: [
                                       Text(
                                         request['patientName'] ?? 'No Name',
-                                        style: TextStyle(
+                                        style: const TextStyle(
                                           fontWeight: FontWeight.bold,
                                           fontSize: 18,
                                         ),
                                       ),
-                                      Divider(),
+                                      const Divider(),
                                       Text('Blood Type: ${request['bloodType'] ?? 'Unknown'}'),
                                       Text('City: ${request['city'] ?? 'Unknown'}'),
                                       Text('Request Date: ${requestDate.toLocal().toString().split(' ')[0]}'),
-                                      Divider(),
-                                      Text('Total Donors: ${donators.length}', style: TextStyle(fontWeight: FontWeight.w500)),
-                                      Divider(),
+                                      const Divider(),
+                                      Text('Total Donors: ${donators.length}', style: const TextStyle(fontWeight: FontWeight.w500)),
+                                      const Divider(),
                                       // View Donors Button - bottom right of the card
                                       Align(
                                         alignment: Alignment.bottomRight,
@@ -184,9 +186,9 @@ class _RequestListScreenState extends State<RequestListScreen> {
         onPressed: () {
           Navigator.pushNamed(context, '/request').then((v) => _loadRequests()); // Open the request form
         },
-        child: const Icon(Icons.add),
         backgroundColor: const Color(0xffb51837),
         foregroundColor: Colors.white,
+        child: const Icon(Icons.add),
       ),
     );
   }

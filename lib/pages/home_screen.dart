@@ -1,4 +1,3 @@
-import 'package:blood_bank/services/city_services.dart';
 import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 
@@ -74,7 +73,7 @@ class _HomeScreenState extends State<HomeScreen> {
         leading: Icon(icon, size: 40, color: iconColor),
         title: Text(
           title,
-          style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+          style: const TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
         ),
         trailing: Text(
           '$value',

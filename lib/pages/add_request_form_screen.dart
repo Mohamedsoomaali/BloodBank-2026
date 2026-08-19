@@ -4,6 +4,8 @@ import 'package:cloud_firestore/cloud_firestore.dart';
 import 'package:flutter/material.dart';
 
 class AddRequestFormScreen extends StatefulWidget {
+  const AddRequestFormScreen({super.key});
+
   @override
   _AddRequestFormScreenState createState() => _AddRequestFormScreenState();
 }
@@ -142,11 +144,11 @@ class _AddRequestFormScreenState extends State<AddRequestFormScreen> {
 
               // Blood Type Selection
               DropdownButtonFormField<String>(
-                decoration: InputDecoration(
+                decoration: const InputDecoration(
                   labelText: 'Blood Type',
                   border: OutlineInputBorder(),
                 ),
-                value: selectedBloodType,
+                initialValue: selectedBloodType,
                 items: bloodTypes.map((bloodType) {
                   return DropdownMenuItem(
                     value: bloodType,
@@ -170,7 +172,7 @@ class _AddRequestFormScreenState extends State<AddRequestFormScreen> {
                         labelText: 'City',
                         border: OutlineInputBorder(),
                       ),
-                      value: selectedCity,
+                      initialValue: selectedCity,
                       items: cities.map((city) {
                         return DropdownMenuItem(
                           value: city.name,
